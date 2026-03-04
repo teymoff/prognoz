@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Roamix — eSIM для путешествий</title>
+    <meta name="description" content="Roamix — быстрый подбор и покупка eSIM для поездок по всему миру." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container nav">
+        <a class="brand" href="#home">Roamix</a>
+        <nav>
+          <ul class="nav-links">
+            <li><a href="#plans">Тарифы</a></li>
+            <li><a href="#coverage">Покрытие</a></li>
+            <li><a href="#calculator">Калькулятор</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </nav>
+        <button id="themeToggle" class="ghost-btn" aria-label="Сменить тему">🌙</button>
+      </div>
+    </header>
+
+    <main id="home">
+      <section class="hero container">
+        <div class="hero-text">
+          <p class="badge">eSIM нового поколения</p>
+          <h1>Интернет в 190+ странах за 2 минуты</h1>
+          <p class="subtitle">Покупайте и активируйте eSIM до вылета. Без физической SIM-карты, без роуминговых шоков.</p>
+          <div class="hero-actions">
+            <a href="#calculator" class="btn primary">Подобрать тариф</a>
+            <a href="#plans" class="btn secondary">Смотреть цены</a>
+          </div>
+          <div class="stats">
+            <article><strong>1.2M+</strong><span>активаций</span></article>
+            <article><strong>4.9/5</strong><span>оценка пользователей</span></article>
+            <article><strong>24/7</strong><span>поддержка в чате</span></article>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h2>Популярно сегодня</h2>
+          <ul>
+            <li><span>🇪🇺 Европа 10ГБ / 30 дней</span><strong>$21</strong></li>
+            <li><span>🇺🇸 США 20ГБ / 30 дней</span><strong>$28</strong></li>
+            <li><span>🇹🇷 Турция 5ГБ / 15 дней</span><strong>$9</strong></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="plans" class="container section">
+        <h2>Готовые тарифы</h2>
+        <div class="cards" id="planCards"></div>
+      </section>
+
+      <section id="coverage" class="section section-soft">
+        <div class="container">
+          <h2>Покрытие по странам</h2>
+          <p>Начните вводить страну и найдите доступные пакеты.</p>
+          <input id="countrySearch" type="search" placeholder="Например: Japan, Germany, UAE..." />
+          <div id="countryList" class="chips"></div>
+        </div>
+      </section>
+
+      <section id="calculator" class="container section">
+        <h2>Калькулятор поездки</h2>
+        <form id="calcForm" class="calc-grid">
+          <label>
+            Страна
+            <select id="destination" required>
+              <option value="eu">Европа</option>
+              <option value="usa">США</option>
+              <option value="asia">Азия</option>
+              <option value="mena">Ближний Восток</option>
+            </select>
+          </label>
+          <label>
+            Дней
+            <input type="number" id="days" min="1" max="90" value="7" required />
+          </label>
+          <label>
+            Пользователей
+            <input type="number" id="users" min="1" max="20" value="1" required />
+          </label>
+          <button class="btn primary" type="submit">Рассчитать стоимость</button>
+        </form>
+        <div id="calcResult" class="result" aria-live="polite"></div>
+      </section>
+
+      <section class="container section testimonials">
+        <h2>Отзывы путешественников</h2>
+        <div id="testimonialBox" class="testimonial"></div>
+      </section>
+
+      <section id="faq" class="container section">
+        <h2>Частые вопросы</h2>
+        <div class="faq-item">
+          <button>Как активировать eSIM?</button>
+          <p>После оплаты вы получите QR-код и инструкцию. Сканируйте код в настройках телефона и включите линию.</p>
+        </div>
+        <div class="faq-item">
+          <button>Работает ли раздача интернета?</button>
+          <p>Да, в большинстве тарифов tethering включен. Конкретные условия отображаются в карточке тарифа.</p>
+        </div>
+        <div class="faq-item">
+          <button>Можно ли вернуть деньги?</button>
+          <p>Если пакет не активирован, возврат доступен в течение 30 дней после покупки.</p>
+        </div>
+      </section>
+
+      <section class="section section-soft">
+        <div class="container contact">
+          <div>
+            <h2>Получить персональный подбор</h2>
+            <p>Оставьте email — пришлем лучшие тарифы и промокод -10%.</p>
+          </div>
+          <form id="leadForm" class="lead-form">
+            <input type="email" id="leadEmail" required placeholder="you@example.com" />
+            <button class="btn primary" type="submit">Получить промокод</button>
+          </form>
+          <p id="leadMessage" class="muted"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>© 2026 Roamix. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
