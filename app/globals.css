@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-felt text-white min-h-screen;
+}
+
+.panel {
+  @apply bg-black/30 rounded-xl border border-white/20 p-4;
+}
